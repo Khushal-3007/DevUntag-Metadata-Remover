@@ -1,0 +1,27 @@
+name: Build iOS IPA
+
+on:
+  push:
+    branches: [ master, main ]
+  workflow_dispatch:
+
+jobs:
+  build-ipa:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup PowerShell
+        run: brew install powershell
+
+      - name: Build IPA via PowerShell Script
+        shell: pwsh
+        run: |
+          ./ios/build.ps1 -SDK /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk -OutputIPA "DevUntag.ipa"
+
+      - name: Upload IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DevUntag-IPA
+          path: DevUntag.ipa
