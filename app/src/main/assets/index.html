@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src data:;">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DevUntag</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="bridge.js" defer></script><script src="renderer.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="logo" aria-hidden="true">D</span><span>DevUntag</span></div>
+    <nav aria-label="Workspace">
+      <button class="nav active" data-page="workspace"><span>◫</span> Workspace</button>
+      <button class="nav" data-page="inspector"><span>⌕</span> Inspector</button>
+      <button class="nav" data-page="reports"><span>▤</span> Reports <b id="report-count" hidden></b></button>
+    </nav>
+    <div class="local"><i></i> Local processing</div>
+  </aside>
+  <main>
+    <div id="notice" class="notice" role="status" hidden></div>
+    <section id="workspace" class="page">
+      <header><div><h1>Metadata workspace</h1>
+        <button id="credit" aria-label="Developed by Devanshu Bhatt. Tap for another joke.">
+          <span>Developed by <strong>Devanshu Bhatt</strong> ✦</span>
+          <small id="joke" aria-live="polite">I take out the tags. You take the credit.</small>
+        </button></div>
+        <button id="add" class="button">＋ Add images</button></header>
+      <button class="drop" id="drop"><span class="drop-icon" aria-hidden="true">↥</span>
+        <strong>Choose photos</strong><span>JPEG, PNG, WebP</span></button>
+      <div class="columns">
+        <div class="card">
+          <div class="card-title"><h2>Queue <span id="queue-count" class="count">0</span></h2><button id="clear" class="text-button">Clear</button></div>
+          <div class="actions"><label class="select-all"><input type="checkbox" id="select-all"> Select all</label><span id="selected-count" class="count"></span></div>
+          <div id="queue"></div>
+        </div>
+        <div class="card settings">
+          <h2>Export settings</h2>
+          <label for="mode">Cleanup</label>
+          <select id="mode"><option value="privacy">All removable metadata</option><option value="provenance">Content credentials & source tags</option></select>
+          <p id="mode-description" class="hint"></p>
+          <label>Save copies to</label>
+          <div id="destination" class="path">Pictures/Pixelproof</div>
+          <div class="actions"><button id="folder" class="button">Choose folder</button><button id="reset" class="text-button" hidden>Reset</button></div>
+          <button id="run" class="primary" disabled>Save selected <span>→</span></button>
+          <button id="save-all" class="button wide" disabled>Save all to folder…</button>
+          <p class="hint">Only images are saved. Android handles duplicate names.</p>
+          <button id="stop" class="text-button" hidden>Stop after current image</button>
+          <progress id="progress" value="0" max="1" hidden></progress>
+        </div>
+      </div>
+    </section>
+    <section id="inspector" class="page" hidden>
+      <header><div><h1>Metadata inspector</h1><p>Review tags and embedded provenance before exporting.</p></div></header>
+      <div class="toolbar"><select id="inspect-select" aria-label="Image to inspect"></select><input id="tag-search" type="search" placeholder="Search metadata" aria-label="Search metadata"></div>
+      <div id="inspection" class="inspect-grid"></div>
+    </section>
+    <section id="reports" class="page" hidden>
+      <header><div><h1>Cleanup reports</h1><p>Reports are available until you close the app.</p></div></header>
+      <div id="reports-list"></div>
+    </section>
+  </main>
+</body>
+</html>
