@@ -21,11 +21,19 @@ try {
         $object
     }
 
-    & ld.lld -flavor darwin -arch arm64 -platform_version ios 14.0 $sdkVersion -syslibroot $SDK `
-        @webKitSearch -o "$app/DevUntag" -adhoc_codesign -dead_strip @objects `
-        -framework UIKit -framework Foundation -framework CoreFoundation -framework CoreGraphics `
-        -framework ImageIO -framework WebKit -framework PhotosUI -framework UniformTypeIdentifiers `
-        "$SDK/usr/lib/libz.1.tbd" "$SDK/usr/lib/libSystem.B.tbd" "$SDK/usr/lib/libobjc.A.tbd"
+    if (Get-Command ld.lld -ErrorAction SilentlyContinue) {
+        & ld.lld -flavor darwin -arch arm64 -platform_version ios 14.0 $sdkVersion -syslibroot $SDK `
+            @webKitSearch -o "$app/DevUntag" -adhoc_codesign -dead_strip @objects `
+            -framework UIKit -framework Foundation -framework CoreFoundation -framework CoreGraphics `
+            -framework ImageIO -framework WebKit -framework PhotosUI -framework UniformTypeIdentifiers `
+            "$SDK/usr/lib/libz.1.tbd" "$SDK/usr/lib/libSystem.B.tbd" "$SDK/usr/lib/libobjc.A.tbd"
+    } else {
+        & clang -target arm64-apple-ios14.0 -isysroot $SDK @webKitSearch `
+            -o "$app/DevUntag" -Xlinker -adhoc_codesign -Xlinker -dead_strip @objects `
+            -framework UIKit -framework Foundation -framework CoreFoundation -framework CoreGraphics `
+            -framework ImageIO -framework WebKit -framework PhotosUI -framework UniformTypeIdentifiers `
+            -lz -lobjc
+    }
     if ($LASTEXITCODE) { throw 'Failed to link DevUntag' }
 
     Copy-Item -LiteralPath "$PSScriptRoot/Info.plist", "$PSScriptRoot/AppIcon60@2x.png", "$PSScriptRoot/AppIcon60@3x.png" -Destination $app
